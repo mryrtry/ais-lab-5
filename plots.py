@@ -1,15 +1,9 @@
-"""
-Построение графиков ROC и PR по заранее посчитанным точкам.
-"""
-
 from typing import Iterable, Tuple
 
 import matplotlib.pyplot as plt
 
 
 class Plotter:
-    """Статические методы для сохранения ROC/PR графиков в PNG."""
-
     @staticmethod
     def plot_roc(points: Iterable[Tuple[float, float]], path: str) -> None:
         pts = list(points)

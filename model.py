@@ -1,7 +1,3 @@
-"""
-Дерево решений для бинарной классификации без сторонних ML-библиотек.
-"""
-
 import math
 from dataclasses import dataclass, field
 from typing import Any, Dict, Iterable, List, Optional, Sequence
@@ -9,25 +5,16 @@ from typing import Any, Dict, Iterable, List, Optional, Sequence
 
 @dataclass
 class DecisionTreeNode:
-    """Узел дерева: содержит признак для ветвления, прогноз и потомков."""
-
     feature: Optional[str]
     prediction: bool
     probability: float
     children: Dict[Any, "DecisionTreeNode"] = field(default_factory=dict)
 
     def is_leaf(self) -> bool:
-        """Возвращает True, если у узла нет потомков."""
         return not self.children
 
 
 class DecisionTreeClassifier:
-    """
-    Простейшее n-арное дерево решений с выбором признака по приросту информации.
-
-    Рассматривает случайный поднабор признаков (sqrt(n)), заданный при обучении.
-    """
-
     def __init__(self, feature_subset_size: int, rng):
         self.feature_subset_size = feature_subset_size
         self.rng = rng
@@ -75,14 +62,6 @@ class DecisionTreeClassifier:
         labels: List[bool],
         feature_names: Iterable[str],
     ) -> None:
-        """
-        Обучает дерево на выборке, случайно выбирая подмножество признаков.
-
-        Args:
-            samples: список словарей признаков.
-            labels: бинарные метки.
-            feature_names: полный список признаков, из которого выбирается поднабор.
-        """
         available = list(feature_names)
         subset_size = min(len(available), max(1, self.feature_subset_size))
         self.selected_features = self.rng.sample(available, subset_size)
@@ -122,7 +101,6 @@ class DecisionTreeClassifier:
         return node
 
     def predict_proba(self, sample: Dict[str, int]) -> float:
-        """Возвращает вероятность положительного класса для одного объекта."""
         if not self.root:
             raise RuntimeError("Модель не обучена.")
         return self._predict_proba_node(self.root, sample)
@@ -134,9 +112,7 @@ class DecisionTreeClassifier:
         child = node.children.get(value)
         if child:
             return self._predict_proba_node(child, sample)
-        # Если встретили unseen-значение, используем априорную вероятность узла.
         return node.probability
 
     def predict(self, sample: Dict[str, int]) -> bool:
-        """Возвращает предсказанный класс для одного объекта."""
         return self.predict_proba(sample) >= 0.5

@@ -1,34 +1,20 @@
-"""
-Загрузка и подготовка набора данных студентов.
-"""
-
 import csv
 from dataclasses import dataclass
 from typing import Dict, List
 
 
 def _clean_field(name: str) -> str:
-    """Убирает BOM и пробелы из названия столбца CSV."""
     return name.replace("\ufeff", "").strip()
 
 
 @dataclass
 class StudentDataset:
-    """Хранит признаки, метки и список признаков для задачи классификации."""
-
     features: List[Dict[str, int]]
     labels: List[bool]
     feature_names: List[str]
 
     @classmethod
     def from_csv(cls, path: str, success_threshold: int) -> "StudentDataset":
-        """
-        Загружает данные из CSV, преобразуя грейд в бинарную метку успешности.
-
-        Args:
-            path: путь к CSV файлу.
-            success_threshold: порог, при котором студент считается успешным.
-        """
         features: List[Dict[str, int]] = []
         labels: List[bool] = []
 

@@ -1,7 +1,3 @@
-"""
-Запускает полный эксперимент: загрузка данных, обучение дерева и оценка метрик.
-"""
-
 import math
 import random
 from typing import List, Optional
@@ -21,8 +17,6 @@ PR_PATH = "pr_curve.png"
 
 
 class ExperimentRunner:
-    """Координирует загрузку, разбиение, обучение и вывод результатов."""
-
     def __init__(
         self,
         success_threshold: int = SUCCESS_THRESHOLD,
@@ -34,7 +28,6 @@ class ExperimentRunner:
         self.rng = random.Random(random_seed)
 
     def run(self, csv_path: str = "data.csv") -> None:
-        """Выполняет эксперимент от загрузки данных до печати метрик."""
         dataset = StudentDataset.from_csv(csv_path, self.success_threshold)
         subset_size = max(1, math.isqrt(len(dataset.feature_names)))
 
@@ -87,7 +80,6 @@ class ExperimentRunner:
         roc_path: Optional[str],
         pr_path: Optional[str],
     ) -> None:
-        """Печатает конфигурацию эксперимента и метрики."""
         print(f"Всего объектов: {total}")
         print(f"Выбранные признаки (sqrt(n)): {selected_features}")
         print(f"Размер train: {train_size}, размер test: {test_size}")
